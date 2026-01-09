@@ -1,0 +1,257 @@
+/* =========================
+   ESTILO GENERAL
+========================= */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #000814;
+    color: white;
+}
+
+header {
+    background: #001233;
+    color: #ffd700;
+    padding: 20px 15px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.login {
+    padding: 15px;
+    background: #001233;
+    text-align: center;
+}
+
+.login input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 80%;
+    max-width: 250px;
+}
+
+/* =========================
+   CONTENEDORES PRINCIPALES
+========================= */
+.container {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    flex-wrap: wrap; /* permite bajar elementos en móvil */
+    gap: 15px;
+}
+
+/* =========================
+   PRODUCTOS - TARJETAS
+========================= */
+.productos {
+    width: 50%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.productos button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 15px;
+    background: #ffd700;
+    color: #001233;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.productos button:hover {
+    background: #ffea00;
+    transform: scale(1.05);
+}
+
+/* =========================
+   CAJA
+========================= */
+.caja {
+    width: 45%;
+    background: #001233;
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid #ffd700;
+}
+
+.caja h2 {
+    text-align: center;
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+th, td {
+    border-bottom: 1px solid #ffd700;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    color: #ffd700;
+}
+
+/* Separador por forma de pago */
+.separador td {
+    background: #ffd700;
+    color: #001233;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Total */
+.total {
+    background: #ffd700;
+    color: #001233;
+    padding: 18px;
+    font-size: 22px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* Forma de pago */
+.pago {
+    background: #000814;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.pago label {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+/* Botones generales */
+.accion {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ffd700;
+    color: #001233;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.accion:hover {
+    transform: scale(1.03);
+}
+
+.reset {
+    background: #c1121f;
+    color: white;
+}
+
+.reset:hover {
+    transform: scale(1.03);
+}
+
+/* Botón quitar dentro de la tabla */
+table button {
+    background: #c1121f;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+table button:hover {
+    background: #780000;
+    transform: scale(1.05);
+}
+
+/* =========================
+   MEDIA QUERIES - RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .productos, .caja {
+        width: 100%;
+    }
+
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .productos button {
+        padding: 18px;
+        font-size: 15px;
+    }
+
+    .caja {
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .total {
+        font-size: 20px;
+        padding: 15px;
+    }
+
+    .accion, .reset {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .productos {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .productos button {
+        font-size: 16px;
+        padding: 20px;
+    }
+
+    .total {
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    table th, table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .accion, .reset {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .login input {
+        width: 90%;
+    }
+}

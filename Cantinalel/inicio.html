@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CANTINA LUQUE ELITE LAMBARE</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#001233">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+    CANTINA LUQUE ELITE LAMBARE
+</header>
+
+<div class="login">
+    Cajero:
+    <input type="text" id="cajero" placeholder="Nombre del cajero">
+</div>
+
+<div class="container">
+
+    <!-- PRODUCTOS -->
+    <div class="productos">
+        <button onclick="agregar('Empanada', 5000)">Empanada</button>
+        <button onclick="agregar('Pancho', 5000)">Pancho</button>
+        <button onclick="agregar('Sandwich', 5000)">Sandwich</button>
+
+        <button onclick="agregar('Agua', 5000)">Agua</button>
+        <button onclick="agregar('Jugo', 5000)">Jugo</button>
+        <button onclick="agregar('Alfajor', 3000)">Alfajor</button>
+
+        <button onclick="agregar('Presunto', 5000)">Presunto</button>
+        <button onclick="agregar('Power', 10000)">Power</button>
+        <button onclick="agregar('Chupachup', 1500)">Chupachup</button>
+        <button onclick="agregar('Chupetin', 1000)">Chupetin</button>
+    </div>
+
+    <!-- CAJA -->
+    <div class="caja">
+        <h2>Detalle de Venta</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Subtotal</th>
+                    <th>Quitar</th>
+                </tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
+
+        <div class="total" id="total">Total: Gs 0</div>
+
+        <!-- FORMA DE PAGO -->
+        <div class="pago">
+            <strong>Forma de pago:</strong><br>
+            <label>
+                <input type="radio" name="pago" value="Efectivo" checked>
+                Efectivo
+            </label>
+            <label>
+                <input type="radio" name="pago" value="Transferencia">
+                Transferencia
+            </label>
+            <label>
+                <input type="radio" name="pago" value="Fiado">
+                Fiado
+            </label>
+        </div>
+
+        <button class="accion" onclick="imprimir()">Imprimir Ticket</button>
+        <button class="accion" onclick="exportarExcel()">Exportar Excel</button>
+        <button class="accion reset" onclick="cierreCaja()">Cierre de Caja</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker registrado'))
+        .catch(err => console.log('Error SW:', err));
+}
+</script>
+
+</body>
+</html>
